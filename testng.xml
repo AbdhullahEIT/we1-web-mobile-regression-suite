@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    We1 Full E2E Test Suite
+    ========================
+    Execution Order:
+    1. LoginTest          → Customer app: new user registers → logout → re-login
+    2. DriverRegistrationTest → Driver app: new driver registers → vehicle setup → logout → re-login
+    3. RideFlowTest       → Customer app: existing user logs in → books ride → driver accepts
+
+    Each test launches the app fresh (noReset=false by default).
+    RideFlowTest uses noReset=true (handled in code) to preserve session.
+-->
+<suite name="We1 E2E Test Suite" verbose="1" preserve-order="true">
+
+    <listeners>
+        <listener class-name="org.we1Customer.AutomationFrameWork.Listeners"/>
+    </listeners>
+
+    <!-- STEP 1: Customer User Registration + Logout + Re-login -->
+    <test name="1 - User Registration and Logout" preserve-order="true">
+        <classes>
+            <class name="org.we1Customer.AutomationFrameWork.LoginTest"/>
+        </classes>
+    </test>
+
+    <!-- STEP 2: Driver Registration + Vehicle Setup + Logout + Re-login -->
+    <test name="2 - Driver Registration and Logout" preserve-order="true">
+        <classes>
+            <class name="org.we1Customer.AutomationFrameWork.DriverRegistrationTest"/>
+        </classes>
+    </test>
+
+    <!-- STEP 3: User Books Ride + Driver Accepts -->
+    <test name="3 - User Ride Booking Flow" preserve-order="true">
+        <classes>
+            <class name="org.we1Customer.AutomationFrameWork.RideFlowTest"/>
+        </classes>
+    </test>
+
+</suite>

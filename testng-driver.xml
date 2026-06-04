@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Driver Registration Only" verbose="1">
+    <listeners>
+        <listener class-name="org.we1Customer.AutomationFrameWork.Listeners"/>
+    </listeners>
+
+    <test name="Driver Registration">
+        <classes>
+            <class name="org.we1Customer.AutomationFrameWork.DriverRegistrationTest"/>
+        </classes>
+    </test>
+</suite>

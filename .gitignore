@@ -1,0 +1,24 @@
+# Build output
+target/
+test-output/
+
+# IDE
+.settings/
+.classpath
+.project
+.vscode/
+
+# Logs and debug output
+*.log
+*.txt
+!README.txt
+
+# Reports (generated at runtime)
+reports/
+
+# Maven wrapper
+.mvn/
+*.apk
+# OS
+Thumbs.db
+.DS_Store
